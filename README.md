@@ -51,7 +51,7 @@
 `qline` מפעיל שורת מכסה בפרויקט הנוכחי בלבד:
 
 1. 📦 בהרצה הראשונה הוא משכפל את [Claude_Quota_Line](https://github.com/www8351/Claude_Quota_Line) ל`~/.claude/quota-line-src`. בהרצות הבאות הוא מריץ עליו `git pull`, אלא אם נתת `-NoUpdate`.
-2. 📄 מעתיק את `statusline.ps1` ל`~/.claude/quota-line`. עותק אחד משרת את כל הפרויקטים במחשב.
+2. 📄 מעתיק את `legacy/powershell/statusline.ps1` מהשכפול הזה ל`~/.claude/quota-line`. עותק אחד משרת את כל הפרויקטים במחשב. זו גרסת הפאוורשל, והיא כבר לא מתעדכנת. אם הקובץ לא נמצא, `qline` מודיע על כך ולא משנה את ההגדרות.
 3. ⚙️ כותב רשומת `statusLine` לקובץ `.claude/settings.local.json` של הפרויקט. הרשומה מריצה את הסקריפט עם `pwsh` אם הוא מותקן, ואחרת עם `powershell`. הפרמטר שנשלח כברירת מחדל הוא `-Align right`.
 4. 🙈 מוסיף את `.claude/settings.local.json` ל`.gitignore`, אם הקובץ קיים והשורה חסרה בו.
 
@@ -194,7 +194,7 @@ The `commit-msg` hook removes `Co-Authored-By: Claude` lines, any `Co-Authored-B
 `qline` turns on a quota status line for the current project only:
 
 1. 📦 The first run clones [Claude_Quota_Line](https://github.com/www8351/Claude_Quota_Line) to `~/.claude/quota-line-src`. Later runs `git pull` it, unless you pass `-NoUpdate`.
-2. 📄 Copies `statusline.ps1` to `~/.claude/quota-line`. One copy serves every project on the machine.
+2. 📄 Copies `legacy/powershell/statusline.ps1` from that clone to `~/.claude/quota-line`. One copy serves every project on the machine. This is the PowerShell version, and it is no longer updated. If the file is missing, `qline` says so and leaves the settings alone.
 3. ⚙️ Writes a `statusLine` entry into the project's `.claude/settings.local.json`. The entry runs the script with `pwsh` when it is installed, otherwise with `powershell`. The default parameter is `-Align right`.
 4. 🙈 Adds `.claude/settings.local.json` to `.gitignore`, if the file exists and the line is missing.
 

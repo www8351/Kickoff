@@ -472,8 +472,18 @@ function Set-QuotaLine {
             return
         }
     }
+    # The source keeps the PowerShell script in legacy\powershell. A clone from
+    # before that move still has it in the root.
+    $engine = @("legacy\powershell\statusline.ps1", "statusline.ps1") |
+              ForEach-Object { Join-Path $srcDir $_ } |
+              Where-Object { Test-Path $_ } |
+              Select-Object -First 1
+    if (-not $engine) {
+        Write-Host "[Quota] statusline.ps1 not found in $srcDir. No settings changed." -ForegroundColor Red
+        return
+    }
     New-Item -ItemType Directory -Force -Path $scriptDir | Out-Null
-    Copy-Item (Join-Path $srcDir "statusline.ps1") $scriptDir -Force
+    Copy-Item $engine $scriptDir -Force
 
     # --- Build the command. pwsh preferred, PS 5.1 fallback ---
     $shell = if (Get-Command pwsh -ErrorAction SilentlyContinue) { "pwsh" } else { "powershell" }
